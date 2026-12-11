@@ -1,74 +1,54 @@
-# 圣诞树 v17.6.5 · Grand Luxury Tree 🎄
+# 手势控制 3D 粒子圣诞树
 
-由数千颗粒子构成的 3D 圣诞树，支持摄像头手势控制、照片挂载、飘雪与背景音乐。
-**单文件 HTML，无需构建，打开即用。**
+在线体验：https://hubhucf.github.io/christmas-tree-v17.6/
 
-## 在线体验
+用摄像头隔空控制一棵 1500 颗装饰物 + 2000 粒金尘 + 1000 片雪花组成的圣诞树，挥挥手它就炸成星云，握拳又聚回树形。
 
-部署完成后访问：`https://<你的用户名>.github.io/christmas-tree-v17.6/`
+## 玩法
 
-> 手势控制需要摄像头权限；页面依赖 CDN（jsdelivr / Google Fonts），网络不畅时 3D 效果可能加载较慢。
+| 手势 | 效果 |
+|---|---|
+| ✊ 握拳 | 粒子聚合成圣诞树 |
+| 🖐️ 张开手掌 | 炸裂成星云，左右移动手掌可转动视角 |
+| 🤏 捏合手指 | 随机抓一张照片放大到眼前 |
 
-## 功能
+没有摄像头也能玩：拖拽旋转、滚轮缩放，`T` 聚成树、`S` 散开、`H` 隐藏界面、`D` 看手势调试数值。
 
-| 功能 | 说明 |
-| --- | --- |
-| 粒子圣诞树 | Three.js 渲染，金色粒子 + Unreal Bloom 光晕 |
-| 手势控制 | 握拳聚合成树、张开手掌散成星云、捏合抓取照片、移动手掌旋转视角 |
-| 照片挂载 | 上传照片变成金框拍立得，环绕在树周围 |
-| 场景定制 | 祝福语录、字体风格、粒子密度、雪花数量与速度 |
-| 背景音乐 | 上传并循环播放，音量可调 |
-| 移动端适配 | 触屏拖拽旋转、双指缩放、底部抽屉式面板 |
+底部工具栏从左到右：
 
-## 操作
+- **应用文字** —— 改顶部那句祝福语
+- **上传照片** —— 把你的照片挂到树上
+- **音乐开 / 音乐关** —— 背景音乐（浏览器实时合成，不需要音频文件）
+- **回到圣诞树** —— 从散开状态收回树形
+- **保存图片** —— 导出一张高清截图
 
-| 输入 | 作用 |
-| --- | --- |
-| 左键拖拽 / 单指拖动 | 旋转视角 |
-| 滚轮 / 双指捏合 | 缩放 |
-| `H` | 隐藏全部界面（截图、录屏用） |
-| `Space` / `Z` | 聚合（聚成树）/ 散开（变成星云） |
-| `X` | 随机抓取一张照片放大 |
-| 拒绝摄像头授权 | 不影响树的显示，鼠标键盘照常可用 |
+## 关于网络
 
-## 本地运行
+Three.js 已经放进 `vendor/`，树本身不依赖任何外网，断网也能正常显示。
 
-直接用浏览器打开 `index.html` 即可。若要用摄像头手势控制，浏览器要求安全上下文，
-建议起一个本地服务器：
+只有手势识别需要联网：MediaPipe 的手势模型（约 18 MB）从 `cdn.jsdelivr.net` 和 `storage.googleapis.com` 下载并缓存在浏览器里。国内网络访问这两个域名可能不通，那就只有手势不可用，树和按钮照常工作。
 
-```bash
-python -m http.server 8000
-# 然后访问 http://localhost:8000
-```
-
-## 部署
-
-仓库已按 GitHub Pages 配置好：`main` 分支根目录直接作为站点发布，无需构建步骤。
-`index.html` 是唯一的页面文件。
-
-## 文件
+## 目录
 
 ```
-index.html    # 全部代码（HTML + CSS + JS + 着色器），约 67 KB
-.nojekyll     # 关闭 Jekyll 处理，静态文件原样发布
+index.html          页面骨架 + importmap
+css/style.css       深蓝夜景 + 底部胶囊工具栏
+js/                 12 个 ES 模块
+  config.js         参数与质量档位
+  scene.js          渲染器、相机、Bloom
+  tree.js           树的粒子生成
+  particle.js       粒子系统的位置插值
+  snow.js           雪花
+  photos.js         照片纹理与上传
+  gestures.js       MediaPipe 手势识别
+  ui.js             界面、快捷键、背景音乐
+  capture.js        导出 PNG
+  demo.js           ?demo=1 自动演示
+  main.js           启动顺序
+  utils.js          小工具
+vendor/three.module.js   Three.js r160（本地化）
 ```
 
-## 来源与致谢
+## 来源
 
-本页面不是原创，代码来自以下开源项目，此处为单文件版本的归档部署：
-
-- 原作 **Grand Luxury Tree** — [Timo8848/gesture-Christmas_tree-3d_with_photo](https://github.com/Timo8848/gesture-Christmas_tree-3d_with_photo)
-- 单文件提取与修复（v17.6.5，含移动端触控、照片 sRGB 校正） — [Hwescon/christmas-tree-v17.6](https://github.com/Hwescon/christmas-tree-v17.6)
-
-技术栈：Three.js 0.160、MediaPipe Tasks Vision 0.10.3、原生 ES Modules。
-
-## 本地化改动
-
-与原版相比只改了一处：页面标题由调试用的 `Grand Luxury Tree v17.6.5 - UI Hints` 改为 `圣诞树 · Merry Christmas`。
-其余代码与逻辑完全保持原样。
-
-## 与 v17.7 的区别
-
-GitHub 上另有标号更高的 `v17.7`，但它**不是** v17.6.5 的升级版，而是另一个作者的精简重写：
-去掉了 Three.js 与光晕后处理，也不再支持照片上传、背景音乐和全屏。
-若想功能完整，用本版本；若只想看粒子 + 手势的最小实现，可参考 v17.7。
+内核来自 [Timo8848/gesture-Christmas_tree-3d_with_photo](https://github.com/Timo8848/gesture-Christmas_tree-3d_with_photo)（MIT）。本仓库把它做成了中文界面、底部工具栏，并补上背景音乐与「应用文字」「回到圣诞树」，同时把 Three.js 本地化以避免 CDN 不可达时白屏。
